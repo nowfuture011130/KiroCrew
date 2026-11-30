@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react'
+import KeyboardChatViewport from './chat-input/KeyboardChatViewport'
 import { conductorDefaultPicker, crewApprovalDecidableHere, crewModeRoot, crewRootOf, showsAsCrewMode } from '../lib/crewMode'
 import CrewApprovalCards, { MateApprovalCards } from './crew/CrewApprovalCards'
 import MateWorkerQuestions from './crew/MateWorkerQuestions'
@@ -888,7 +889,7 @@ export default function ChatPane({
 
   return (
     <SlotProvider slotId={slotKey}>
-      <div
+      <KeyboardChatViewport
         ref={paneRootRef}
         onMouseDownCapture={onFocus}
         /* Focus capture keeps the grid's focused-pane state true under
@@ -1598,7 +1599,7 @@ export default function ChatPane({
 
         <ChatPaneProjectMenu paneSlot={paneSlot} models={pickerModels} actions={pickerActions} />
 
-      </div>
+      </KeyboardChatViewport>
     </SlotProvider>
   )
 }
